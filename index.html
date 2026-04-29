@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Conversor de Temperatura</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      margin: 100px auto;
+      width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #4facfe;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0077cc;
+    }
+
+    #resultado {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    .erro {
+      color: red;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Conversor de Temperatura</h2>
+
+```
+<input type="number" id="temp" placeholder="Digite a temperatura">
+
+<select id="escala">
+  <option value="C">Celsius</option>
+  <option value="F">Fahrenheit</option>
+  <option value="K">Kelvin</option>
+</select>
+
+<button onclick="converter()">Converter</button>
+
+<div id="resultado"></div>
+```
+
+  </div>
+
+  <script>
+    function converter() {
+      let temp = parseFloat(document.getElementById("temp").value);
+      let escala = document.getElementById("escala").value;
+      let resultado = document.getElementById("resultado");
+
+      if (isNaN(temp)) {
+        resultado.innerHTML = "<span class='erro'>Digite um valor válido!</span>";
+        return;
+      }
+
+      let c, f, k;
+
+      if (escala === "C") {
+        if (temp < -273.15) {
+          resultado.innerHTML = "<span class='erro'>Abaixo do zero absoluto!</span>";
+          return;
+        }
+        c = temp;
+        f = (c * 9/5) + 32;
+        k = c + 273.15;
+      }
+
+      if (escala === "F") {
+        if (temp < -459.67) {
+          resultado.innerHTML = "<span class='erro'>Abaixo do zero absoluto!</span>";
+          return;
+        }
+        f = temp;
+        c = (f - 32) * 5/9;
+        k = c + 273.15;
+      }
+
+      if (escala === "K") {
+        if (temp < 0) {
+          resultado.innerHTML = "<span class='erro'>Abaixo do zero absoluto!</span>";
+          return;
+        }
+        k = temp;
+        c = k - 273.15;
+        f = (c * 9/5) + 32;
+      }
+
+      resultado.innerHTML =
+        `Celsius: ${c.toFixed(2)} °C <br>
+         Fahrenheit: ${f.toFixed(2)} °F <br>
+         Kelvin: ${k.toFixed(2)} K`;
+    }
+  </script>
+
+</body>
+</html>
